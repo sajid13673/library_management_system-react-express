@@ -17,6 +17,7 @@ import CustomSelect from "../../Components/CustomSelect";
 import SearchBar from "../../Components/SearchBar";
 import SemanticSearchBar from "../../Components/SemanticSearch/SemanticSearchBar";
 import SemanticSearchResults from "../../Components/SemanticSearch/SemanticSearchResults";
+import SemanticSearchLoader from "../../Components/SemanticSearch/SemanticSearchLoader";
 
 export default function BookList() {
   const {
@@ -77,12 +78,12 @@ export default function BookList() {
     getBooks();
   };
   const handleSemanticSearch = async (query) => {
+    setIsSemanticSearchActive(true);
     await semanticSearch({
       method: "POST",
       endPoint: "/semantic-search/search",
       data: { query },
     });
-    setIsSemanticSearchActive(true);
   };
   useEffect(() => {
     if (deleteData && deleteData.status) {
@@ -176,19 +177,22 @@ export default function BookList() {
             )}
           </Container>
         ))}
-      {isSemanticSearchActive && (
-        <SemanticSearchResults
-          results={semanticSearchData}
-          baseUrl={baseUrl}
-          onClose={() => {
-            setIsSemanticSearchActive(false);
-            setSemanticResults([]);
-          }}
-          handleBookEdit={handleBookEdit}
-          handleBookDelete={handleBookDelete}
-          handleAddBrowing={handleAddBrowing}
-        />
-      )}
+      {isSemanticSearchActive &&
+        (!semanticSearchLoading ? (
+          <SemanticSearchResults
+            results={semanticSearchData}
+            baseUrl={baseUrl}
+            onClose={() => {
+              setIsSemanticSearchActive(false);
+              setSemanticResults([]);
+            }}
+            handleBookEdit={handleBookEdit}
+            handleBookDelete={handleBookDelete}
+            handleAddBrowing={handleAddBrowing}
+          />
+        ) : (
+          <SemanticSearchLoader />
+        ))}
     </Box>
   );
 }
