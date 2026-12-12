@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   Box,
   TextField,
@@ -10,8 +10,7 @@ import {
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import SearchIcon from "@mui/icons-material/Search";
 
-export default function SemanticSearchBar({ onSearch, loading }) {
-  const [query, setQuery] = useState("");
+export default function SemanticSearchBar({ onSearch, loading, query, setQuery }) {
 
   const handleSubmit = (event) => {
     event.preventDefault();

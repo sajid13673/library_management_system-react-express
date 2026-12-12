@@ -18,6 +18,7 @@ import SearchBar from "../../Components/SearchBar";
 import SemanticSearchBar from "../../Components/SemanticSearch/SemanticSearchBar";
 import SemanticSearchResults from "../../Components/SemanticSearch/SemanticSearchResults";
 import SemanticSearchLoader from "../../Components/SemanticSearch/SemanticSearchLoader";
+import SemanticSearchError from "../../Components/SemanticSearch/SemanticSearchError";
 
 export default function BookList() {
   const {
@@ -46,6 +47,7 @@ export default function BookList() {
   const totalPages = books?.totalPages || 1;
 
   const [isSemanticSearchActive, setIsSemanticSearchActive] = useState(false);
+  const [query, setQuery] = useState("");
 
   const navigate = useNavigate();
   const baseUrl = API_CONFIG.baseUrl;
@@ -77,7 +79,7 @@ export default function BookList() {
     setPage(1);
     getBooks();
   };
-  const handleSemanticSearch = async (query) => {
+  const handleSemanticSearch = async () => {
     setIsSemanticSearchActive(true);
     await semanticSearch({
       method: "POST",
@@ -85,6 +87,12 @@ export default function BookList() {
       data: { query },
     });
   };
+
+  const handleCloseSemanticSearch = () => {
+    setIsSemanticSearchActive(false);
+    setSemanticResults([]);
+  };
+
   useEffect(() => {
     if (deleteData && deleteData.status) {
       getBooks();
@@ -132,6 +140,8 @@ export default function BookList() {
           <SemanticSearchBar
             onSearch={handleSemanticSearch}
             loading={semanticSearchLoading}
+            query={query}
+            setQuery={setQuery}
           />
         </Box>
       )}
@@ -178,20 +188,22 @@ export default function BookList() {
           </Container>
         ))}
       {isSemanticSearchActive &&
-        (!semanticSearchLoading ? (
+        (semanticSearchLoading ? (
+          <SemanticSearchLoader />
+        ) : !semanticSearchError ? (
           <SemanticSearchResults
             results={semanticSearchData}
             baseUrl={baseUrl}
-            onClose={() => {
-              setIsSemanticSearchActive(false);
-              setSemanticResults([]);
-            }}
+            onClose={handleCloseSemanticSearch}
             handleBookEdit={handleBookEdit}
             handleBookDelete={handleBookDelete}
             handleAddBrowing={handleAddBrowing}
           />
         ) : (
-          <SemanticSearchLoader />
+          <SemanticSearchError
+            onRetry={handleSemanticSearch}
+            onClose={handleCloseSemanticSearch}
+          />
         ))}
     </Box>
   );
