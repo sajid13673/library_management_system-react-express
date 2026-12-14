@@ -8,6 +8,12 @@ This frontend communicates with a Node.js and Express REST API backend.
 
 **Backend Repository:** [Library Management System — Node.js & Express Backend](https://github.com/sajid13673/library_management_system-react-express)
 
+## 🤖 AI Semantic Search Service
+
+This frontend integrates with a dedicated Python-based AI semantic search service built using FastAPI, Sentence Transformers, and FAISS to provide natural language book discovery.
+
+**Semantic Search Repository:** [Library Semantic Search — Python & FastAPI](https://github.com/sajid13673/library-semantic-search)
+
 ## 🚀 System Modules & Core Features
 
 ### 🔐 Multi-Role Authentication
@@ -49,6 +55,14 @@ This frontend communicates with a Node.js and Express REST API backend.
 * **Fine Tracking:** Maintains fine records associated with overdue books and outstanding payments.
 * **Borrowing Restrictions:** Restricts borrowing privileges for members with unresolved fines.
 * **Fine Resolution:** Enables administrators to manage outstanding fines and update their status.
+
+### 🤖 AI-Powered Semantic Book Search
+
+- **Natural Language Search:** Allows users to search for books using descriptive queries rather than relying solely on exact keyword or title matches.
+- **Context-Aware Results:** Uses AI-generated text embeddings to understand the meaning and context of search queries and retrieve semantically relevant books.
+- **Vector Similarity Search:** Integrates with a dedicated Python-based AI service using **Sentence Transformers** and **FAISS** to identify relevant books.
+- **Dedicated Search Experience:** Provides a separate AI search interface with animated loading indicators, result displays, and error handling with retry functionality.
+- **Seamless Backend Integration:** Communicates with the existing Node.js/Express backend to retrieve complete book information, including associated images and other details.
 
 ## 🛠️ Tech Stack
 
