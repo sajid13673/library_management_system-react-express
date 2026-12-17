@@ -26,6 +26,7 @@ import CheckIcon from "@mui/icons-material/Check";
 import CloseIcon from "@mui/icons-material/Close";
 import useApi from "../Hooks/useApi";
 import Loading from "../Components/Loading";
+import useCategories from "../Hooks/useCategories";
 
 export default function CategoriesPage() {
   const {
@@ -34,12 +35,6 @@ export default function CategoriesPage() {
     loading: createLoading,
     error: createError,
   } = useApi([]);
-  const {
-    fetchData: fetchCategories,
-    data: categoriesData,
-    loading: categoryLoading,
-    error: categoryError,
-  } = useApi([]);
 
   const [newCategoryName, setNewCategoryName] = useState("");
   const [inputError, setInputError] = useState("");
@@ -47,19 +42,24 @@ export default function CategoriesPage() {
   const [editingId, setEditingId] = useState(null);
   const [editingName, setEditingName] = useState("");
 
-  const totalPages = categoriesData?.totalPages || 1;
   const [page, setPage] = useState(1);
   const perPage = 15;
 
+  const {
+    categories: categoriesData,
+    error: categoryError,
+    getCategories,
+    loading: categoryLoading,
+  } = useCategories({
+    noPaginate: false,
+    page: page,
+    perPage: perPage,
+  });
+
+  const totalPages = categoriesData?.totalPages || 1;
+
   const handlePageChange = (e, value) => {
     setPage(value);
-  };
-
-  const getCategories = async () => {
-    await fetchCategories({
-      method: "GET",
-      endPoint: `/categories?page=${page}&perPage=${perPage}`,
-    });
   };
 
   const handleAddCategory = (e) => {
