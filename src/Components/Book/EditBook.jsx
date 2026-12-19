@@ -6,16 +6,16 @@ import useBooks from "../../Hooks/useBook";
 import useApi from "../../Hooks/useApi";
 
 function EditBook() {
-  const {fetchData} = useApi([]);
-  const {getBooks} = useBooks();
+  const { fetchData } = useApi([]);
+  const { getBooks } = useBooks();
   const navigate = useNavigate();
   const location = useLocation();
   const id = location.state.id;
   const [book, setBook] = React.useState({});
   const getBookById = async (id) => {
     fetchData({
-      method: "GET", 
-      endPoint: `/books/${id}`  
+      method: "GET",
+      endPoint: `/books/${id}`,
     }).then((res) => {
       console.log(res.data);
       if (res.data.status) {
@@ -28,8 +28,8 @@ function EditBook() {
     Object.keys(values).map((key) => formData.append(key, values[key]));
     fetchData({
       method: "PUT",
-      endPoint: `/books/${id}`, 
-      data: formData
+      endPoint: `/books/${id}`,
+      data: formData,
     })
       .then((res) => {
         if (res.data.status) {
@@ -44,12 +44,11 @@ function EditBook() {
   }, []);
   return (
     <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        height: "90vh",
-      }}
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      flexGrow={1}
+      minHeight="calc(100vh - 69px)"
     >
       <BookForm
         handleSubmit={(values) => handleSubmit(values)}

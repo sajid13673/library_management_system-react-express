@@ -75,6 +75,10 @@ export default function BookForm(props) {
         errors.image = "Please select a PNG, JPG and JPEG file";
       }
     }
+    if (!values.summary) {
+      errors.summary = "Required";
+    }
+
     return errors;
   };
   const formik = useFormik({
@@ -84,6 +88,8 @@ export default function BookForm(props) {
       publisher: "",
       year: "",
       categories: [],
+      summary: "",
+      isbn: "",
       image: "",
     },
     validate: validate,
@@ -99,6 +105,8 @@ export default function BookForm(props) {
       formik.setFieldValue("author", props.book.author);
       formik.setFieldValue("publisher", props.book.publisher);
       formik.setFieldValue("year", props.book.year);
+      formik.setFieldValue("summary", props.book.summary || "");
+      formik.setFieldValue("isbn", props.book.isbn || "");
       formik.setFieldValue("image", props.book.image);
       SetCurrentYear(props.book.year);
 
@@ -228,7 +236,24 @@ export default function BookForm(props) {
               slotProps={{ inputLabel: { shrink: true } }}
             />
 
+            {/* ISBN Field Input */}
+            <TextField
+              fullWidth
+              variant="outlined"
+              size="small"
+              id="isbn"
+              name="isbn"
+              label="ISBN"
+              type="text"
+              value={formik.values.isbn}
+              onChange={formik.handleChange}
+              error={formik.touched.isbn && Boolean(formik.errors.isbn)}
+              helperText={formik.touched.isbn && formik.errors.isbn}
+              slotProps={{ inputLabel: { shrink: true } }}
+            />
+
             <Autocomplete
+              fullWidth
               multiple
               size="small"
               id="categories"
@@ -295,6 +320,24 @@ export default function BookForm(props) {
                   }}
                 />
               )}
+            />
+
+            {/* Summary Field Input */}
+            <TextField
+              fullWidth
+              variant="outlined"
+              size="small"
+              multiline
+              rows={3}
+              id="summary"
+              name="summary"
+              label="Summary"
+              type="text"
+              value={formik.values.summary}
+              onChange={formik.handleChange}
+              error={formik.touched.summary && Boolean(formik.errors.summary)}
+              helperText={formik.touched.summary && formik.errors.summary}
+              slotProps={{ inputLabel: { shrink: true } }}
             />
 
             {/* File Upload Block Wrapper Zone */}
